@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HRD - Survei Cinta Sedekah</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7f0;--card:#ffffff;--ink:#1b2a18;--mute:#5b6b57;--line:#d8e1d1;--green:#2f6b2a;--green-soft:#e3efdb;--gold:#b88200;--gold-soft:#fff1c9;--bad:#b3261e;--font:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#111a10;--card:#182416;--ink:#e8f0e3;--mute:#9fb19a;--line:#2d3d2a;--green:#86c876;--green-soft:#223620;--gold:#f0b429;--gold-soft:#3a2f0e;--bad:#ff8a80;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6}
+h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 64px;display:flex;flex-direction:column;gap:20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font-size:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.card h2{font-size:18px}
+.card .sub{margin:2px 0 0;color:var(--mute);font-size:13.5px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-weight:500}
+input[type=email],input[type=password],select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;min-height:44px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn[disabled]{opacity:.55;cursor:default}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{font-size:13.5px}
+.msg.err{color:var(--bad)}
+.login{max-width:420px;margin:48px auto 0;width:100%}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mute);font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:10px}
+.row:first-of-type{border-top:0;padding-top:0}
+.badge{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 10px}
+.badge.kosong{background:var(--bg);color:var(--mute);border:1px solid var(--line)}
+.badge.mengisi{background:var(--gold-soft);color:var(--gold)}
+.badge.selesai{background:var(--green-soft);color:var(--green)}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 150px 42px;gap:12px;align-items:center}
+@media (max-width:520px){.bar{grid-template-columns:1fr 90px 38px}}
+.track{height:10px;background:var(--green-soft);border-radius:6px;overflow:hidden}
+.fill{height:100%;background:var(--green);border-radius:6px}
+.fill.low{background:var(--bad)}
+.bar b{font-variant-numeric:tabular-nums;text-align:right}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;border-radius:999px;padding:1px 8px;margin-left:6px;background:var(--gold-soft);color:var(--bad)}
+details.ans{border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+details.ans summary{cursor:pointer;font-weight:600}
+details.ans .in{margin-top:10px;display:flex;flex-direction:column;gap:10px}
+details.ans ul{margin:10px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
+.q-t{font-weight:600;font-size:13.5px;color:var(--mute)}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 16px;font-size:13.5px}
+.mini div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line)}
+.grp{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.grp h3{font-size:15px}
+.item{display:flex;flex-direction:column;gap:6px;border-top:1px dashed var(--line);padding-top:10px}
+.item select{width:auto;min-height:34px;padding:4px 8px;font-size:13px}
+.from{color:var(--mute);font-size:12.5px}
+.filters{display:flex;gap:10px;flex-wrap:wrap}
+.filters select{width:auto;min-width:150px}
+.empty{color:var(--mute)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/config.js"></script>
+<script>
+const RATINGS=[
+ ["arah","Arah dan tujuan lembaga jelas bagi saya"],
+ ["beban","Beban kerja saya wajar dan bisa saya jalani"],
+ ["koordinasi","Koordinasi dan komunikasi antar tim berjalan baik"],
+ ["atasan","Atasan dan pimpinan membimbing, mendengar, dan memberi arahan yang jelas"],
+ ["gaji","Gaji dan tunjangan terasa adil bagi saya"],
+ ["sistem","Sarana dan sistem kerja, termasuk OMS dan perangkat, mendukung pekerjaan saya"],
+ ["ukhuwah","Suasana kerja penuh ukhuwah dan saling menghargai"],
+ ["belajar","Saya berkembang dan mendapat kesempatan belajar"],
+ ["nilai","Nilai IKHLAS dan CEPAT dijalankan dalam keseharian kami"],
+ ["bangga","Saya bangga dan bersyukur bekerja di Cinta Sedekah"]
+];
+const TEXTS=[
+ ["syukur","Hal yang paling saya syukuri di tahun 2026"],
+ ["kendala","Kendala terbesar yang saya hadapi di tahun 2026"],
+ ["h_lembaga","Harapan saya untuk lembaga di tahun 2027"],
+ ["h_pimpinan","Harapan saya untuk pimpinan dan pengurus yayasan"],
+ ["h_sistem","Sarana, sistem, atau fasilitas yang perlu ditambah atau diperbaiki"],
+ ["h_pelatihan","Pelatihan atau keterampilan yang ingin saya pelajari"],
+ ["h_ide","Ide program atau perbaikan kerja"],
+ ["h_komit","Komitmen saya untuk diri sendiri di tahun 2027"]
+];
+const STATUS=["Baru","Sudah disampaikan","Disaring"];
+const LABEL={kosong:"Tersedia",mengisi:"Sedang mengisi",selesai:"Sudah mengisi"};
+
+const CFG=window.CS_CONFIG||{};
+const ready=CFG.url&&CFG.anonKey&&!/^ISI_/.test(CFG.url)&&!/^ISI_/.test(CFG.anonKey);
+const sb=ready?supabase.createClient(CFG.url,CFG.anonKey):null;   // sesi login disimpan di browser
+const app=document.getElementById("app");
+function h(tag,attrs,...kids){const e=document.createElement(tag);for(const k in(attrs||{})){if(k==="class")e.className=attrs[k];else if(k.startsWith("on"))e.addEventListener(k.slice(2),attrs[k]);else if(attrs[k]!==false&&attrs[k]!==undefined)e.setAttribute(k,attrs[k]===true?"":attrs[k])}for(const c of kids.flat()){if(c==null)continue;e.append(c.nodeType?c:document.createTextNode(c))}return e}
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const fmt=n=>n.toFixed(1).replace(".",",");
+
+let people=[],resp=[],statusMap={},filterStatus="";
+
+/* ---------- Login ---------- */
+function showLogin(note){
+  if(!sb){app.replaceChildren(h("p",{class:"msg err"},"Database belum disambungkan. Isi config.js dulu."));return}
+  const email=h("input",{type:"email",id:"em",autocomplete:"username",required:true});
+  const pw=h("input",{type:"password",id:"pw",autocomplete:"current-password",required:true});
+  const msg=h("span",{class:"msg err","aria-live":"polite"},note||"");
+  const btn=h("button",{class:"btn primary",type:"submit"},"Masuk");
+  const form=h("form",{class:"card login",onsubmit:async e=>{
+    e.preventDefault();btn.disabled=true;msg.textContent="";
+    const {error}=await sb.auth.signInWithPassword({email:email.value.trim(),password:pw.value});
+    btn.disabled=false;
+    if(error){msg.textContent="Email atau kata sandi salah.";return}
+    enter();
+  }},
+    h("h2",{},"Masuk HRD"),
+    h("p",{class:"sub"},"Halaman ini khusus untuk HRD."),
+    h("div",{class:"field"},h("label",{for:"em"},"Email"),email),
+    h("div",{class:"field"},h("label",{for:"pw"},"Kata sandi"),pw),
+    h("div",{class:"actions"},btn,msg));
+  app.replaceChildren(form);
+}
+async function enter(){
+  const {data:ok,error}=await sb.rpc("is_hr");
+  if(error||!ok){await sb.auth.signOut();showLogin("Akun ini tidak punya akses HRD.");return}
+  load();
+}
+
+/* ---------- Muat data ---------- */
+async function load(){
+  app.replaceChildren(h("p",{class:"msg"},"Memuat..."));
+  const [a,b,c]=await Promise.all([
+    sb.from("respondents").select("name,status,sort,updated_at").order("sort"),
+    sb.from("responses").select("id,respondent,answers,created_at"),
+    sb.from("nasihat_status").select("response_id,idx,status")
+  ]);
+  if(a.error||b.error||c.error){app.replaceChildren(h("p",{class:"msg err"},"Gagal memuat data: "+((a.error||b.error||c.error).message)),h("button",{class:"btn",onclick:load},"Coba lagi"));return}
+  people=a.data;resp=b.data;statusMap={};
+  c.data.forEach(s=>{statusMap[s.response_id+"_"+s.idx]=s.status});
+  render();
+}
+const stOf=(rid,i)=>statusMap[rid+"_"+i]||"Baru";
+
+/* ---------- Aksi ---------- */
+async function resetName(name){
+  if(!confirm("Aktifkan kembali nama "+name+"?\nJawaban lamanya tetap tersimpan sampai ia mengisi ulang."))return;
+  const {error}=await sb.rpc("hr_reset",{p_name:name});
+  if(error){alert("Gagal: "+error.message);return}
+  load();
+}
+async function setStatus(rid,i,s){
+  statusMap[rid+"_"+i]=s;
+  const {error}=await sb.from("nasihat_status").upsert({response_id:rid,idx:i,status:s});
+  if(error)alert("Gagal menyimpan status: "+error.message);
+  else render();
+}
+async function copyAll(ev){
+  const by={};
+  resp.forEach(d=>(d.answers.n||[]).forEach(n=>{(by[n.to]=by[n.to]||[]).push("Blind spot: "+n.blind+"\nKelebihan: "+n.kelebihan)}));
+  const text=Object.keys(by).map(p=>"== Nasihat untuk "+p+" ==\n"+by[p].join("\n\n")).join("\n\n");
+  const b=ev.currentTarget,old=b.textContent;
+  try{await navigator.clipboard.writeText(text);b.textContent="Tersalin"}catch(e){b.textContent="Gagal menyalin"}
+  setTimeout(()=>{b.textContent=old},1800);
+}
+
+/* ---------- Tampilan ---------- */
+function render(){
+  const open=new Set([...document.querySelectorAll("details[open]")].map(d=>d.dataset.k));
+  const y=window.scrollY;
+  const v=[];
+  v.push(h("div",{class:"top"},h("h1",{},"Hasil survei tahunan"),
+    h("div",{class:"actions"},
+      h("button",{class:"btn",onclick:load},"Muat ulang"),
+      h("button",{class:"btn",onclick:async()=>{await sb.auth.signOut();showLogin()}},"Keluar"))));
+
+  const done=people.filter(p=>p.status==="selesai").length;
+  const all=[];resp.forEach(d=>Object.values(d.answers.r||{}).forEach(x=>all.push(x)));
+  const nasCount=resp.reduce((s,d)=>s+(d.answers.n||[]).length,0);
+  const baru=resp.reduce((s,d)=>s+(d.answers.n||[]).filter((_,i)=>stOf(d.id,i)==="Baru").length,0);
+  v.push(h("div",{class:"kpis"},
+    h("div",{class:"kpi"},h("b",{},done+"/"+people.length),h("span",{},"Sudah mengisi")),
+    h("div",{class:"kpi"},h("b",{},all.length?fmt(avg(all)):"-"),h("span",{},"Rata-rata penilaian (skala 5)")),
+    h("div",{class:"kpi"},h("b",{},String(nasCount)),h("span",{},"Catatan nasihat")),
+    h("div",{class:"kpi"},h("b",{},String(baru)),h("span",{},"Nasihat belum ditinjau"))));
+
+  // Status pengisi
+  const c0=h("section",{class:"card"},h("div",{},h("h2",{},"Status pengisi"),h("p",{class:"sub"},"Aktifkan kembali sebuah nama bila ada kesalahan atau belum selesai. Jawaban lama tetap ada sampai diisi ulang.")));
+  people.forEach(p=>{
+    const has=resp.some(r=>r.respondent===p.name);
+    c0.append(h("div",{class:"row"},
+      h("div",{},h("b",{},p.name)," ",h("span",{class:"badge "+p.status},LABEL[p.status]),p.status==="kosong"&&has?h("span",{class:"from"}," (jawaban lama masih tersimpan)"):null),
+      p.status!=="kosong"?h("button",{class:"btn danger",onclick:()=>resetName(p.name)},"Aktifkan kembali"):null));
+  });
+  v.push(c0);
+
+  if(!resp.length){v.push(h("p",{class:"empty"},"Belum ada jawaban masuk."));app.replaceChildren(...v);return}
+
+  // Penilaian
+  const c1=h("section",{class:"card"},h("div",{},h("h2",{},"Penilaian 2026"),h("p",{class:"sub"},"Rata-rata per pernyataan. Merah bila di bawah 3,5.")));
+  const bars=h("div",{class:"bars"});
+  RATINGS.forEach(([k,label])=>{
+    const a=resp.map(d=>(d.answers.r||{})[k]).filter(Boolean),m=avg(a);
+    bars.append(h("div",{class:"bar"},
+      h("span",{},label,a.length&&m<3.5?h("span",{class:"tag"},"Perlu perhatian"):null),
+      h("div",{class:"track"},h("div",{class:"fill"+(a.length&&m<3.5?" low":""),style:"width:"+(m/5*100)+"%"})),
+      h("b",{},a.length?fmt(m):"-")));
+  });
+  c1.append(bars);v.push(c1);
+
+  // Per pengisi (bahan wawancara)
+  const c2=h("section",{class:"card"},h("div",{},h("h2",{},"Jawaban per orang"),h("p",{class:"sub"},"Bahan wawancara satu per satu.")));
+  people.forEach(p=>{
+    const d=resp.find(r=>r.respondent===p.name);if(!d)return;
+    const a=d.answers,rs=a.r||{};
+    const body=h("div",{class:"in"});
+    body.append(h("div",{class:"mini"},RATINGS.map(([k,label])=>h("div",{title:label},h("span",{},k),h("b",{},rs[k]?String(rs[k]):"-")))));
+    TEXTS.forEach(([k,label])=>{if((a.t||{})[k])body.append(h("div",{},h("div",{class:"q-t"},label),h("div",{},a.t[k])))});
+    if((a.n||[]).length){
+      body.append(h("div",{class:"q-t"},"Nasihat yang ia tulis"));
+      a.n.forEach(n=>body.append(h("div",{},h("b",{},"Untuk "+n.to),h("div",{},"Blind spot: "+n.blind),h("div",{},"Kelebihan: "+n.kelebihan))));
+    }
+    const k="p-"+p.name;
+    const det=h("details",{class:"ans","data-k":k},h("summary",{},p.name+(p.status!=="selesai"?" (menunggu diisi ulang)":"")),body);
+    if(open.has(k))det.open=true;
+    c2.append(det);
+  });
+  v.push(c2);
+
+  // Cerita dan harapan per pertanyaan
+  const c3=h("section",{class:"card"},h("div",{},h("h2",{},"Cerita dan harapan per pertanyaan")));
+  TEXTS.forEach(([k,label])=>{
+    const a=resp.filter(d=>(d.answers.t||{})[k]);
+    const ul=h("ul",{});a.forEach(d=>ul.append(h("li",{},h("b",{},d.respondent+": "),d.answers.t[k])));
+    const key="q-"+k;
+    const det=h("details",{class:"ans","data-k":key},h("summary",{},label+" ("+a.length+")"),a.length?ul:h("p",{class:"empty"},"Belum ada jawaban."));
+    if(open.has(key))det.open=true;
+    c3.append(det);
+  });
+  v.push(c3);
+
+  // Nasihat per saudara
+  const c4=h("section",{class:"card"},h("div",{},h("h2",{},"Nasihat per saudara"),h("p",{class:"sub"},"Tinjau dulu, saring bila perlu, lalu sampaikan secara langsung dan santun. Nama pengirim hanya terlihat di halaman ini; teks hasil salin tidak memuat nama pengirim.")));
+  const fs=h("select",{"aria-label":"Filter status",onchange:e=>{filterStatus=e.target.value;render()}},h("option",{value:""},"Semua status"),STATUS.map(s=>h("option",{value:s},s)));fs.value=filterStatus;
+  c4.append(h("div",{class:"filters"},fs,h("button",{class:"btn",onclick:copyAll},"Salin semua sebagai teks")));
+  const groups={};
+  resp.forEach(d=>(d.answers.n||[]).forEach((n,i)=>{const s=stOf(d.id,i);if(!filterStatus||s===filterStatus)(groups[n.to]=groups[n.to]||[]).push({d,i,n,s})}));
+  if(!Object.keys(groups).length)c4.append(h("p",{class:"empty"},"Tidak ada catatan untuk filter ini."));
+  Object.keys(groups).forEach(to=>{
+    const box=h("div",{class:"grp"},h("h3",{},to+" ("+groups[to].length+")"));
+    groups[to].forEach(x=>{
+      const sel=h("select",{"aria-label":"Status",onchange:e=>setStatus(x.d.id,x.i,e.target.value)},STATUS.map(s=>h("option",{value:s},s)));sel.value=x.s;
+      box.append(h("div",{class:"item"},
+        h("div",{class:"actions"},sel,h("span",{class:"from"},"dari "+x.d.respondent)),
+        h("div",{},h("b",{},"Blind spot: "),x.n.blind),
+        h("div",{},h("b",{},"Kelebihan: "),x.n.kelebihan)));
+    });
+    c4.append(box);
+  });
+  v.push(c4);
+
+  app.replaceChildren(...v);
+  window.scrollTo(0,y);
+}
+
+/* ---------- Mulai ---------- */
+(async function(){
+  if(!sb){showLogin();return}
+  const {data}=await sb.auth.getSession();
+  if(data.session)enter();else showLogin();
+})();
+</script>
+</body>
+</html>
