@@ -1,45 +1,247 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Survey - Cinta Sedekah Private Page</title>
-  <link rel="stylesheet" href="/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survei tahunan Cinta Sedekah</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7f0;--card:#ffffff;--ink:#1b2a18;--mute:#5b6b57;--line:#d8e1d1;--green:#2f6b2a;--green-soft:#e3efdb;--gold:#b88200;--gold-soft:#fff1c9;--bad:#b3261e;--font:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#111a10;--card:#182416;--ink:#e8f0e3;--mute:#9fb19a;--line:#2d3d2a;--green:#86c876;--green-soft:#223620;--gold:#f0b429;--gold-soft:#3a2f0e;--bad:#ff8a80;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6}
+h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 64px;display:flex;flex-direction:column;gap:20px}
+.head{background:var(--green);color:#fff;border-radius:14px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:6px}
+.head small{letter-spacing:.08em;text-transform:uppercase;font-weight:600;opacity:.85;font-size:12px}
+.head h1{font-size:26px;font-weight:700}
+.head p{margin:0;opacity:.92;max-width:60ch}
+@media (prefers-color-scheme:dark){.head{background:#1f4a1b;color:#eef6ea}}
+.back{font-size:13px;color:var(--mute);text-decoration:none}
+.privacy{border:1px solid var(--gold);background:var(--gold-soft);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.privacy h2{font-size:15px}
+.privacy ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:18px}
+.card>header{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.card h2{font-size:18px}
+.card header p{margin:2px 0 0;color:var(--mute);font-size:13.5px}
+.scale{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:12.5px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.q{display:flex;flex-direction:column;gap:8px;border:0;padding:0;margin:0}
+.q legend{padding:0;font-weight:500;margin-bottom:6px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opts span{display:grid;place-items:center;width:44px;height:40px;border:1px solid var(--line);border-radius:10px;font-weight:600;color:var(--mute);background:var(--bg)}
+.opts input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
+.opts input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-weight:500}
+.field .hint{font-size:12.5px;color:var(--mute)}
+textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;min-height:84px;resize:vertical}
+.adab{background:var(--green-soft);border-radius:10px;padding:12px 14px;font-size:13.5px}
+.adab b{display:block;margin-bottom:2px}
+.nas{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.nas-top{font-weight:600}
+.req{color:var(--bad)}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 16px;cursor:pointer;font-weight:600}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn[disabled]{opacity:.55;cursor:default}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{font-size:13.5px}
+.msg.err{color:var(--bad)}
+.thanks{text-align:center;padding:36px 20px;align-items:center}
+.thanks h2{font-size:22px}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.names label{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:var(--bg)}
+.names input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.names b{font-size:16px}
+.names small{color:var(--mute)}
+.names label:has(input:checked){border-color:var(--green);background:var(--green-soft);box-shadow:0 0 0 2px var(--green) inset}
+.names label:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.names label.off{opacity:.5;cursor:not-allowed}
+.names label.off input{cursor:not-allowed}
+.who{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--green-soft);border-radius:12px;padding:10px 14px}
+</style>
 </head>
 <body>
-  <header>
-    <nav class="nav">
-      <a class="brand" href="/">Cinta Sedekah Private Page</a>
-      <ul class="menu">
-        <li><a href="/">Beranda</a></li>
-        <li><a class="aktif" href="/survey/">Survey</a></li>
-      </ul>
-    </nav>
-  </header>
+<main class="wrap">
+  <a class="back" href="/">&larr; Beranda</a>
+  <section class="head">
+    <small>Cinta Sedekah</small>
+    <h1>Survei tahunan 2026 dan harapan 2027</h1>
+    <p>Ceritakan tahun ini apa adanya, sampaikan harapanmu untuk tahun depan, dan saling menasihati dalam kebaikan. Mengisi memakan waktu sekitar 10 menit.</p>
+  </section>
+  <div id="app"></div>
+</main>
 
-  <main>
-    <section class="hero">
-      <h1>Survey</h1>
-      <p>Terima kasih sudah meluangkan waktu. Isi survey di bawah ini, hanya butuh beberapa menit.</p>
-    </section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/config.js"></script>
+<script>
+/* ====== Daftar isi survei (ubah di sini bila perlu) ====== */
+const RATINGS=[
+ ["arah","Arah dan tujuan lembaga jelas bagi saya"],
+ ["beban","Beban kerja saya wajar dan bisa saya jalani"],
+ ["koordinasi","Koordinasi dan komunikasi antar tim berjalan baik"],
+ ["atasan","Atasan dan pimpinan membimbing, mendengar, dan memberi arahan yang jelas"],
+ ["gaji","Gaji dan tunjangan terasa adil bagi saya"],
+ ["sistem","Sarana dan sistem kerja, termasuk OMS dan perangkat, mendukung pekerjaan saya"],
+ ["ukhuwah","Suasana kerja penuh ukhuwah dan saling menghargai"],
+ ["belajar","Saya berkembang dan mendapat kesempatan belajar"],
+ ["nilai","Nilai IKHLAS dan CEPAT dijalankan dalam keseharian kami"],
+ ["bangga","Saya bangga dan bersyukur bekerja di Cinta Sedekah"]
+];
+const TEXTS=[
+ ["syukur","Hal yang paling saya syukuri di tahun 2026","Cerita tahun 2026","Pencapaian, momen, atau orang yang membuat tahun ini berarti."],
+ ["kendala","Kendala terbesar yang saya hadapi di tahun 2026","Cerita tahun 2026","Ceritakan apa adanya agar bisa dicarikan jalan keluarnya."],
+ ["h_lembaga","Harapan saya untuk lembaga di tahun 2027","Harapan tahun 2027",""],
+ ["h_pimpinan","Harapan saya untuk pimpinan dan pengurus yayasan","Harapan tahun 2027",""],
+ ["h_sistem","Sarana, sistem, atau fasilitas yang perlu ditambah atau diperbaiki","Harapan tahun 2027",""],
+ ["h_pelatihan","Pelatihan atau keterampilan yang ingin saya pelajari","Harapan tahun 2027",""],
+ ["h_ide","Ide program atau perbaikan kerja","Harapan tahun 2027",""],
+ ["h_komit","Komitmen saya untuk diri sendiri di tahun 2027","Harapan tahun 2027","Satu atau dua hal yang ingin saya perbaiki atau tingkatkan."]
+];
+/* Siapa saja yang dinasihati. Nama dirimu sendiri otomatis dilewati. */
+const PEOPLE=["Nafi","Galuh","Raafi","Awalluddin","Firdaus","Ikhsan"];
 
-    <section class="survey-box">
-      <!--
-        CARA PASANG SURVEY:
-        1. Buka Google Form kamu > Kirim > ikon <> (Sematkan HTML)
-        2. Salin link di dalam src="..." lalu tempel di iframe di bawah
-        3. Hapus blok .catatan ini
-      -->
-      <div class="catatan">
-        Survey belum dipasang. Halaman ini sudah aktif, tinggal tempel link Google Form di bagian iframe.
-      </div>
+/* ====== Dasar ====== */
+const CFG=window.CS_CONFIG||{};
+const ready=CFG.url&&CFG.anonKey&&!/^ISI_/.test(CFG.url)&&!/^ISI_/.test(CFG.anonKey);
+const sb=ready?supabase.createClient(CFG.url,CFG.anonKey,{auth:{persistSession:false}}):null;
+const app=document.getElementById("app");
+function h(tag,attrs,...kids){const e=document.createElement(tag);for(const k in(attrs||{})){if(k==="class")e.className=attrs[k];else if(k.startsWith("on"))e.addEventListener(k.slice(2),attrs[k]);else if(attrs[k]!==false&&attrs[k]!==undefined)e.setAttribute(k,attrs[k]===true?"":attrs[k])}for(const c of kids.flat()){if(c==null)continue;e.append(c.nodeType?c:document.createTextNode(c))}return e}
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const K_CLAIM="cs-survei2026-claim",K_DRAFT="cs-survei2026-draft-";
+function getClaim(){try{return JSON.parse(ls.get(K_CLAIM)||"null")}catch(e){return null}}
+function newToken(){return crypto.randomUUID?crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==="x"?r:(r&3|8)).toString(16)})}
+function errText(e){
+  const m=(e&&e.message)||String(e);
+  if(m.includes("NAMA_SUDAH_DIPAKAI"))return"Nama ini sudah dipakai. Minta Mas Ikhsan mengaktifkannya kembali bila perlu.";
+  if(m.includes("TERLALU_BESAR"))return"Jawabanmu terlalu panjang. Persingkat sedikit lalu coba lagi.";
+  return"Belum berhasil tersambung. Periksa internetmu lalu coba lagi. ("+m+")";
+}
 
-      <!--
-      <iframe src="GANTI_DENGAN_LINK_GOOGLE_FORM_EMBED" loading="lazy">Memuat…</iframe>
-      -->
-    </section>
-  </main>
+let me=null,token=null,state={r:{},t:{},n:{}};
+function saveDraft(){if(me)ls.set(K_DRAFT+me,JSON.stringify(state))}
 
-  <footer>&copy; 2026 Cinta Sedekah</footer>
+/* ====== Layar 1: pilih nama ====== */
+async function showPicker(note){
+  app.replaceChildren(h("p",{class:"msg"},"Memuat daftar nama..."));
+  if(!sb){app.replaceChildren(h("p",{class:"msg err"},"Database belum disambungkan. Isi config.js dulu."));return}
+  const {data,error}=await sb.from("respondents").select("name,status,sort").order("sort");
+  if(error){app.replaceChildren(h("p",{class:"msg err"},errText(error)));return}
+  let claim=getClaim();
+  const mineRow=claim&&data.find(r=>r.name===claim.name);
+  if(mineRow&&mineRow.status==="kosong"){ls.del(K_CLAIM);claim=null}          // sudah diaktifkan ulang oleh HRD
+  if(mineRow&&claim&&mineRow.status==="selesai"){showDone();return}
+
+  let sel=null;
+  const btn=h("button",{class:"btn primary",disabled:true,onclick:()=>start(sel,btn,msg)},"Mulai mengisi");
+  const msg=h("span",{class:"msg err","aria-live":"polite"},note||"");
+  const names=h("div",{class:"names",role:"radiogroup","aria-label":"Pilih namamu"});
+  data.forEach(r=>{
+    const mine=claim&&claim.name===r.name&&r.status==="mengisi";
+    const locked=r.status!=="kosong"&&!mine;
+    const sub=mine?"Lanjutkan pengisianmu":r.status==="selesai"?"Sudah mengisi":r.status==="mengisi"?"Sedang diisi":"Tersedia";
+    const i=h("input",{type:"radio",name:"nama",value:r.name,disabled:locked,onchange:()=>{sel=r.name;btn.disabled=false}});
+    names.append(h("label",{class:locked?"off":""},i,h("b",{},r.name),h("small",{},sub)));
+  });
+  app.replaceChildren(
+    h("section",{class:"privacy"},
+      h("h2",{},"Tentang jawabanmu"),
+      h("ul",{},
+        h("li",{},"Jawabanmu tercatat atas namamu dan hanya bisa dibuka oleh HRD (Mas Ikhsan) lewat halaman khusus yang dilindungi kata sandi."),
+        h("li",{},"Isi survei dipakai sebagai bahan wawancara satu per satu. Nasihat untuk saudara dibaca HRD lebih dulu, lalu disampaikan secara santun."),
+        h("li",{},"Setelah kamu memilih nama, nama itu terkunci untuk orang lain. Bila ada yang perlu diperbaiki setelah terkirim, minta Mas Ikhsan mengaktifkan namamu kembali."))),
+    h("section",{class:"card"},
+      h("header",{},h("div",{class:"num"},"0"),h("div",{},h("h2",{},"Siapa kamu?"),h("p",{},"Pilih namamu. Nama yang sudah dipakai tidak bisa dipilih lagi."))),
+      names,
+      h("div",{class:"actions"},btn,msg)));
+}
+async function start(name,btn,msg){
+  if(!name)return;
+  btn.disabled=true;msg.textContent="";
+  const claim=getClaim();
+  token=claim&&claim.name===name?claim.token:newToken();
+  const {data,error}=await sb.rpc("claim_name",{p_name:name,p_token:token});
+  if(error){showPicker(errText(error));return}
+  ls.set(K_CLAIM,JSON.stringify({name,token}));
+  if(data==="selesai"){showDone();return}
+  me=name;
+  try{const d=JSON.parse(ls.get(K_DRAFT+me)||"null");if(d&&d.r&&d.t&&d.n)state=d}catch(e){}
+  showForm();
+}
+
+/* ====== Layar 2: form ====== */
+function showForm(){
+  const f=h("div",{style:"display:flex;flex-direction:column;gap:20px"});
+  f.append(h("div",{class:"who"},h("span",{},"Mengisi sebagai ",h("b",{},me)),h("span",{class:"hint msg"},"Jawaban tersimpan otomatis di perangkat ini.")));
+  f.append(h("section",{class:"card"},
+    h("header",{},h("div",{class:"num"},"1"),h("div",{},h("h2",{},"Penilaian tahun 2026"),h("p",{},"Pilih angka yang paling sesuai dengan pengalamanmu."))),
+    h("div",{class:"scale"},h("span",{},"1 = Sangat tidak setuju"),h("span",{},"5 = Sangat setuju")),
+    RATINGS.map(([k,label])=>{
+      const o=h("div",{class:"opts"});
+      for(let v=1;v<=5;v++){
+        const i=h("input",{type:"radio",name:"r_"+k,id:"r_"+k+"_"+v,value:v,"aria-label":label+", nilai "+v,onchange:()=>{state.r[k]=v;saveDraft()}});
+        if(state.r[k]===v)i.checked=true;
+        o.append(h("label",{for:"r_"+k+"_"+v},i,h("span",{},String(v))));
+      }
+      return h("fieldset",{class:"q"},h("legend",{},label),o)})));
+  [["2","Cerita tahun 2026","Tulis dengan jujur dan santun. Tidak ada jawaban yang salah."],["3","Harapan tahun 2027","Semua kolom boleh dikosongkan bila belum ada."]].forEach(([n,g,sub])=>{
+    const card=h("section",{class:"card"},h("header",{},h("div",{class:"num"},n),h("div",{},h("h2",{},g),h("p",{},sub))));
+    TEXTS.filter(t=>t[2]===g).forEach(([k,label,,hint])=>{
+      const ta=h("textarea",{id:"t_"+k,oninput:e=>{state.t[k]=e.target.value;saveDraft()}});ta.value=state.t[k]||"";
+      card.append(h("div",{class:"field"},h("label",{for:"t_"+k},label),hint?h("span",{class:"hint"},hint):null,ta));
+    });
+    f.append(card);
+  });
+  const c4=h("section",{class:"card"},
+    h("header",{},h("div",{class:"num"},"4"),h("div",{},h("h2",{},"Nasihat untuk saudaraku"),h("p",{},"Untuk setiap saudara, tulis blind spot yang perlu diperbaiki dan kelebihan yang perlu dipertahankan. Kedua kolom wajib diisi."))),
+    h("div",{class:"adab"},h("b",{},"Adab menasihati"),"Blind spot adalah kebiasaan buruk atau hal yang mungkin tidak disadari orangnya. Sebut perilaku atau kejadiannya, bukan sifat orangnya, dan sertakan saran cara memperbaiki. Niatkan untuk kebaikan, bukan untuk menjatuhkan."));
+  PEOPLE.filter(p=>p!==me).forEach((p,i)=>{
+    const n=state.n[p]||(state.n[p]={blind:"",kelebihan:""});
+    const bl=h("textarea",{id:"n"+i+"_blind",oninput:e=>{n.blind=e.target.value;saveDraft()}});bl.value=n.blind||"";
+    const kl=h("textarea",{id:"n"+i+"_kel",oninput:e=>{n.kelebihan=e.target.value;saveDraft()}});kl.value=n.kelebihan||"";
+    c4.append(h("div",{class:"nas"},h("div",{class:"nas-top"},"Untuk "+p),
+      h("div",{class:"field"},h("label",{for:"n"+i+"_blind"},"Blind spot, kebiasaan buruk, atau hal yang bisa diperbaiki ",h("span",{class:"req"},"*")),h("span",{class:"hint"},"Hal yang mungkin belum ia sadari. Sertakan contoh kejadian dan saran perbaikannya."),bl),
+      h("div",{class:"field"},h("label",{for:"n"+i+"_kel"},"Kelebihan sebagai pribadi yang bisa dipertahankan dan dikembangkan ",h("span",{class:"req"},"*")),h("span",{class:"hint"},"Kebaikan atau kekuatan yang kamu lihat darinya dan sebaiknya terus dijaga."),kl)));
+  });
+  f.append(c4);
+  const msg=h("span",{class:"msg","aria-live":"polite"});
+  const btn=h("button",{class:"btn primary",onclick:()=>send(btn,msg)},"Kirim jawaban");
+  f.append(h("div",{class:"actions"},btn,msg));
+  app.replaceChildren(f);
+  window.scrollTo({top:0});
+}
+async function send(btn,msg){
+  msg.className="msg";msg.textContent="";
+  const r={};RATINGS.forEach(([k])=>{if(state.r[k])r[k]=state.r[k]});
+  const t={};TEXTS.forEach(([k])=>{const v=(state.t[k]||"").trim();if(v)t[k]=v});
+  const n=[];let miss="";
+  PEOPLE.filter(p=>p!==me).forEach(p=>{const x=state.n[p]||{};const b=(x.blind||"").trim(),k=(x.kelebihan||"").trim();if(!b||!k){if(!miss)miss=p;return}n.push({to:p,blind:b,kelebihan:k})});
+  if(miss){msg.className="msg err";msg.textContent="Nasihat untuk "+miss+" belum lengkap. Blind spot dan kelebihan wajib diisi.";return}
+  if(!Object.keys(r).length&&!Object.keys(t).length&&!n.length){msg.className="msg err";msg.textContent="Isi minimal satu bagian sebelum mengirim.";return}
+  btn.disabled=true;msg.textContent="Mengirim...";
+  const {error}=await sb.rpc("submit_survey",{p_name:me,p_token:token,p_answers:{r,t,n}});
+  if(error){btn.disabled=false;msg.className="msg err";msg.textContent=errText(error)+" Jawabanmu masih tersimpan di halaman ini.";return}
+  ls.del(K_DRAFT+me);state={r:{},t:{},n:{}};
+  showDone();
+}
+function showDone(){
+  app.replaceChildren(h("section",{class:"card thanks"},
+    h("h2",{},"Jazakumullahu khairan"),
+    h("p",{},"Jawabanmu sudah terkirim. Semoga menjadi bagian dari perbaikan lembaga di 2027."),
+    h("p",{class:"msg"},"Ada yang ingin diperbaiki? Minta Mas Ikhsan mengaktifkan namamu kembali, lalu isi ulang.")));
+  window.scrollTo({top:0});
+}
+
+showPicker();
+</script>
 </body>
 </html>
