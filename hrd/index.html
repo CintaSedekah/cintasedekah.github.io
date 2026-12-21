@@ -109,7 +109,7 @@ function h(tag,attrs,...kids){const e=document.createElement(tag);for(const k in
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 const fmt=n=>n.toFixed(1).replace(".",",");
 
-let people=[],resp=[],statusMap={},filterStatus="";
+let people=[],resp=[],kritik=[],statusMap={},filterStatus="";
 
 /* ---------- Login ---------- */
 function showLogin(note){
@@ -141,13 +141,15 @@ async function enter(){
 /* ---------- Muat data ---------- */
 async function load(){
   app.replaceChildren(h("p",{class:"msg"},"Memuat..."));
-  const [a,b,c]=await Promise.all([
-    sb.from("respondents").select("name,status,sort,updated_at").order("sort"),
-    sb.from("responses").select("id,respondent,answers,created_at"),
-    sb.from("nasihat_status").select("response_id,idx,status")
+  const [a,b,c,d]=await Promise.all([
+    sb.from("respondents").select("name,status,sort").order("sort"),
+    sb.from("responses").select("id,respondent,answers"),
+    sb.from("nasihat_status").select("response_id,idx,status"),
+    sb.rpc("hr_kritik")
   ]);
-  if(a.error||b.error||c.error){app.replaceChildren(h("p",{class:"msg err"},"Gagal memuat data: "+((a.error||b.error||c.error).message)),h("button",{class:"btn",onclick:load},"Coba lagi"));return}
-  people=a.data;resp=b.data;statusMap={};
+  const err=a.error||b.error||c.error||d.error;
+  if(err){app.replaceChildren(h("p",{class:"msg err"},"Gagal memuat data: "+err.message),h("button",{class:"btn",onclick:load},"Coba lagi"));return}
+  people=a.data;resp=b.data;kritik=d.data||[];statusMap={};
   c.data.forEach(s=>{statusMap[s.response_id+"_"+s.idx]=s.status});
   render();
 }
@@ -165,6 +167,12 @@ async function setStatus(rid,i,s){
   const {error}=await sb.from("nasihat_status").upsert({response_id:rid,idx:i,status:s});
   if(error)alert("Gagal menyimpan status: "+error.message);
   else render();
+}
+async function setKritik(k,s){
+  const old=k.status;k.status=s;
+  const {error}=await sb.rpc("hr_kritik_status",{p_id:k.id,p_status:s});
+  if(error){k.status=old;alert("Gagal menyimpan status: "+error.message)}
+  render();
 }
 async function copyAll(ev){
   const by={};
@@ -187,8 +195,8 @@ function render(){
 
   const done=people.filter(p=>p.status==="selesai").length;
   const all=[];resp.forEach(d=>Object.values(d.answers.r||{}).forEach(x=>all.push(x)));
-  const nasCount=resp.reduce((s,d)=>s+(d.answers.n||[]).length,0);
-  const baru=resp.reduce((s,d)=>s+(d.answers.n||[]).filter((_,i)=>stOf(d.id,i)==="Baru").length,0);
+  const nasCount=resp.reduce((s,d)=>s+(d.answers.n||[]).length,0)+kritik.length;
+  const baru=resp.reduce((s,d)=>s+(d.answers.n||[]).filter((_,i)=>stOf(d.id,i)==="Baru").length,0)+kritik.filter(k=>k.status==="Baru").length;
   v.push(h("div",{class:"kpis"},
     h("div",{class:"kpi"},h("b",{},done+"/"+people.length),h("span",{},"Sudah mengisi")),
     h("div",{class:"kpi"},h("b",{},all.length?fmt(avg(all)):"-"),h("span",{},"Rata-rata penilaian (skala 5)")),
@@ -269,6 +277,18 @@ function render(){
     c4.append(box);
   });
   v.push(c4);
+
+  // Masukan untuk Ikhsan: tanpa nama, urutan acak dari server
+  const c5=h("section",{class:"card"},h("div",{},h("h2",{},"Masukan untuk Mas Ikhsan (anonim)"),h("p",{class:"sub"},"Ditampilkan tanpa nama pengirim, dalam urutan acak yang berubah setiap halaman dimuat ulang.")));
+  if(!kritik.length)c5.append(h("p",{class:"empty"},"Belum ada masukan."));
+  kritik.forEach((k,i)=>{
+    const sel=h("select",{"aria-label":"Status",onchange:e=>setKritik(k,e.target.value)},STATUS.map(s=>h("option",{value:s},s)));sel.value=k.status;
+    c5.append(h("div",{class:"item"},
+      h("div",{class:"actions"},h("b",{},"Masukan "+(i+1)),sel),
+      h("div",{},h("b",{},"Blind spot: "),k.blind),
+      h("div",{},h("b",{},"Kelebihan: "),k.kelebihan)));
+  });
+  v.push(c5);
 
   app.replaceChildren(...v);
   window.scrollTo(0,y);
