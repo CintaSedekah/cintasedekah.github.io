@@ -158,6 +158,7 @@ async function showPicker(note){
       h("ul",{},
         h("li",{},"Jawabanmu tercatat atas namamu dan hanya bisa dibuka oleh HRD (Mas Ikhsan) lewat halaman khusus yang dilindungi kata sandi."),
         h("li",{},"Isi survei dipakai sebagai bahan wawancara satu per satu. Nasihat untuk saudara dibaca HRD lebih dulu, lalu disampaikan secara santun."),
+        h("li",{},"Nasihat untuk Mas Ikhsan dibaca tanpa nama pengirim dan dalam urutan acak, supaya kamu bisa menulis dengan lebih bebas."),
         h("li",{},"Setelah kamu memilih nama, nama itu terkunci untuk orang lain. Bila ada yang perlu diperbaiki setelah terkirim, minta Mas Ikhsan mengaktifkan namamu kembali."))),
     h("section",{class:"card"},
       h("header",{},h("div",{class:"num"},"0"),h("div",{},h("h2",{},"Siapa kamu?"),h("p",{},"Pilih namamu. Nama yang sudah dipakai tidak bisa dipilih lagi."))),
@@ -209,6 +210,7 @@ function showForm(){
     const bl=h("textarea",{id:"n"+i+"_blind",oninput:e=>{n.blind=e.target.value;saveDraft()}});bl.value=n.blind||"";
     const kl=h("textarea",{id:"n"+i+"_kel",oninput:e=>{n.kelebihan=e.target.value;saveDraft()}});kl.value=n.kelebihan||"";
     c4.append(h("div",{class:"nas"},h("div",{class:"nas-top"},"Untuk "+p),
+      p==="Ikhsan"?h("div",{class:"adab"},"Bagian ini dibaca Mas Ikhsan tanpa nama pengirim dan dalam urutan acak."):null,
       h("div",{class:"field"},h("label",{for:"n"+i+"_blind"},"Blind spot, kebiasaan buruk, atau hal yang bisa diperbaiki ",h("span",{class:"req"},"*")),h("span",{class:"hint"},"Hal yang mungkin belum ia sadari. Sertakan contoh kejadian dan saran perbaikannya."),bl),
       h("div",{class:"field"},h("label",{for:"n"+i+"_kel"},"Kelebihan sebagai pribadi yang bisa dipertahankan dan dikembangkan ",h("span",{class:"req"},"*")),h("span",{class:"hint"},"Kebaikan atau kekuatan yang kamu lihat darinya dan sebaiknya terus dijaga."),kl)));
   });
